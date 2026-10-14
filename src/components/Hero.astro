@@ -3,11 +3,11 @@ import { site } from "../data/site";
 import Sea from "./Sea.astro";
 ---
 
-<section class="hero">
+<section class="hero" aria-labelledby="hero-name">
 	<Sea />
 	<div class="hero-inner">
 		<div class="name-row rise" style="--d: 0.15s">
-			<h1 class="hero-name">{site.name}</h1>
+			<h1 class="hero-name" id="hero-name">{site.name}</h1>
 		</div>
 		<p class="hero-pron rise" style="--d: 0.3s">
 			{site.pronunciation}<span class="sep">·</span>{site.chineseName}<span
@@ -23,5 +23,8 @@ import Sea from "./Sea.astro";
 				>.
 			</p>
 		</div>
+	</div>
+	<div class="hero-bottom wrap">
+		<a class="explore-link" href="#experience">Experience <span aria-hidden="true">↓</span></a>
 	</div>
 </section>

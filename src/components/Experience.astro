@@ -2,8 +2,8 @@
 import { experience } from "../data/site";
 ---
 
-<section class="section wrap" id="experience">
-	<h2>Experience</h2>
+<section class="section wrap" id="experience" aria-labelledby="experience-title">
+	<h2 id="experience-title">Experience</h2>
 	<ul class="xp-list">
 		{
 			experience.map((xp) => (
@@ -20,10 +20,10 @@ import { experience } from "../data/site";
 					</span>
 					{xp.note && <span class="xp-note">{xp.note}</span>}
 					{xp.more && (
-						<span class="xp-note">
+						<div class="xp-note">
 							<details class="xp-more">
 								<summary>
-									school work<span class="chev">›</span>
+									Selected school work<span class="chev" aria-hidden="true">›</span>
 								</summary>
 								<ul class="xp-more-list">
 									{xp.more.map((m) => (
@@ -46,7 +46,7 @@ import { experience } from "../data/site";
 									))}
 								</ul>
 							</details>
-						</span>
+						</div>
 					)}
 				</li>
 			))

@@ -1,47 +1,38 @@
-# Astro Starter Kit: Minimal
+# Clement Ou
+
+Personal website built with Astro. Run locally with:
 
 ```sh
-npm create astro@latest -- --template minimal
+bun install
+bun run dev
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/minimal)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/minimal)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/minimal/devcontainer.json)
+`bun run build` runs Astro's type checks and creates the static site in `dist/`.
+`bun run preview` serves the production build.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Design
 
-## 🚀 Project Structure
+A live, code-drawn blue seascape with painterly texture, Romanticist atmosphere,
+and an asymmetric composition. A larger breaking wave sits beneath an opening
+in the clouds. Green glazes follow its translucent face; foam forms along the
+moving crests. Cormorant and Spectral provide the typography.
 
-Inside of your Astro project, you'll see the following folders and files:
+- `src/data/site.ts`: profile, experience, and links.
+- `src/styles/global.css`: colors, typography, and responsive layout.
+- `src/shaders/sea.frag.glsl`: the complete procedural painting. Clouds, wave
+  shapes, pigment, and foam are calculated afresh each frame; there are no image
+  textures or generated artwork.
+- `src/scripts/sea.ts`: native WebGL renderer and animation lifecycle.
+- `src/components/Sea.astro`: an inline SVG drawing for browsers without WebGL
+  or JavaScript.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+The painting targets 30 fps, caps its rendering resolution at 1.1 million pixels,
+and reduces resolution on slower devices. It stops when offscreen or in a hidden
+browser tab. Reduced-motion preferences display a still frame. Pointer and
+scroll movement subtly shift the composition. No graphics dependencies are needed.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Hosting
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Netlify serves the static build. `netlify.toml` proxies `/fish` and `/restaurants`
+to their independently deployed sites; those routes need Netlify to work locally.
+The homepage keeps its existing Umami events and social metadata.
