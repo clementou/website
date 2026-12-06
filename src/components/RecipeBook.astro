@@ -32,7 +32,7 @@ const initialFactor = recipe.scale && initialQuantity ? initialQuantity / recipe
       {recipes.map(r => <a href={'/recipes/' + r.slug + '/'} aria-current={current === r ? 'page' : undefined}>{r.frontmatter.title}</a>)}
     </nav>
     <main>
-      <h1>{recipe.title}</h1>
+      <h1 class="recipe-title">{recipe.title}</h1>
       <dl class="facts">
         {recipe.scale ? (
           <div>
