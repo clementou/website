@@ -32,7 +32,7 @@ dd { margin: 4px 0 0; }
 .recipe-body { display: grid; grid-template-columns: minmax(180px, .82fr) minmax(0, 1.7fr); gap: clamp(24px, 3.2vw, 60px); padding-top: 32px; }
 section h2 { font: 600 37px/1.1 var(--display); letter-spacing: -.04em; color: var(--wine); margin: 0 0 18px; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
-ul li { display: grid; grid-template-columns: 5.2ch auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+ul li { display: grid; grid-template-columns: 7.5ch minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
 ul b { font-size: 15px; }
 .method ol { counter-reset: steps; }
 .method li { position: relative; counter-increment: steps; padding-left: 38px; margin-bottom: 22px; }
@@ -61,4 +61,21 @@ ul b { font-size: 15px; }
   .recipe-body { display: block; }
   section { margin-bottom: 15pt; }
   li { break-inside: avoid; }
+}
+.scale { display: flex; align-items: baseline; gap: 8px; }
+.scale input {
+  width: 7ch;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 4px;
+}
+.scale input:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.scale span { font-size: .9em; }
+@media print {
+  .scale input { appearance: textfield; border: 0; padding: 0; width: auto; }
+  .scale input::-webkit-inner-spin-button { display: none; }
 }

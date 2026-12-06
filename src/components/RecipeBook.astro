@@ -3,8 +3,9 @@ import '@fontsource-variable/cormorant/wght.css';
 import '@fontsource/spectral/latin-400.css';
 import '../styles/recipes.css';
 import type { MarkdownInstance } from 'astro';
+import { ingredientAmount, type Ingredient } from '../lib/quantities';
 
-type Recipe = { title: string; order: number; summary: string; yield: string; prep: string; cook: string; ingredients: [string, string][] };
+type Recipe = { title: string; order: number; summary: string; yield?: string; prep: string; cook: string; ingredients: Ingredient[]; scale?: { label: string; base: number; step: number; note?: string } };
 const files = import.meta.glob<MarkdownInstance<Recipe>>('../recipes/*.md', { eager: true });
 const recipes = Object.entries(files).map(([path, module]) => ({
   slug: path.split('/').pop()!.replace(/\.md$/, ''), ...module
@@ -31,14 +32,55 @@ const { frontmatter: recipe, Content } = current;
     <main>
       <h1>{recipe.title}</h1>
       <p class="summary">{recipe.summary}</p>
-      <dl class="facts">{[['Yield', recipe.yield], ['Prep', recipe.prep], ['Cook', recipe.cook]].map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+      <dl class="facts">
+        {recipe.scale ? (
+          <div>
+            <dt><label for="quantity">{recipe.scale.label}</label></dt>
+            <dd class="scale">
+              <input id="quantity" type="number" min={recipe.scale.step} step={recipe.scale.step}
+                value={recipe.scale.base} required readonly />
+              {recipe.scale.note && <span>{recipe.scale.note}</span>}
+            </dd>
+          </div>
+        ) : <div><dt>Yield</dt><dd>{recipe.yield}</dd></div>}
+        <div><dt>Prep</dt><dd>{recipe.prep}</dd></div>
+        <div><dt>Cook</dt><dd>{recipe.cook}</dd></div>
+      </dl>
       <div class="recipe-body">
         <section><h2>Ingredients</h2>
-          <ul>{recipe.ingredients.map(([amount, item]) => <li><b>{amount}</b><span>{item}</span></li>)}</ul>
+          <ul>{recipe.ingredients.map(ingredient => (
+            <li><b data-ingredient={JSON.stringify(ingredient)}>{ingredientAmount(ingredient)}</b><span>{ingredient.length === 3 ? ingredient[2] : ingredient[1]}</span></li>
+          ))}</ul>
         </section>
         <section class="method"><h2>Method</h2><Content /></section>
       </div>
     </main>
   </div>
+  <script>
+    import { ingredientAmount, type Ingredient } from '../lib/quantities';
+
+    const input = document.querySelector<HTMLInputElement>('#quantity');
+    if (input) {
+      const base = Number(input.defaultValue);
+      const ingredients = Array.from(document.querySelectorAll<HTMLElement>('[data-ingredient]'), element => ({
+        element,
+        ingredient: JSON.parse(element.dataset.ingredient!) as Ingredient,
+      }));
+      let lastValid = base;
+      function update(control: HTMLInputElement) {
+        if (!control.validity.valid) return;
+        lastValid = control.valueAsNumber;
+        for (const { element, ingredient } of ingredients) {
+          element.textContent = ingredientAmount(ingredient, lastValid / base);
+        }
+      }
+      input.readOnly = false;
+      update(input);
+      input.addEventListener('input', () => update(input));
+      input.addEventListener('blur', () => {
+        if (!input.validity.valid) input.value = String(lastValid);
+      });
+    }
+  </script>
 </body>
 </html>
