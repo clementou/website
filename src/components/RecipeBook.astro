@@ -5,13 +5,15 @@ import '../styles/recipes.css';
 import type { MarkdownInstance } from 'astro';
 import { ingredientAmount, type Ingredient } from '../lib/quantities';
 
-type Recipe = { title: string; order: number; summary: string; yield?: string; prep: string; cook: string; ingredients: Ingredient[]; scale?: { label: string; base: number; step: number; note?: string } };
+type Recipe = { title: string; order: number; summary: string; yield?: string; prep: string; cook: string; ingredients: Ingredient[]; scale?: { label: string; base: number; default?: number; step: number; note?: string } };
 const files = import.meta.glob<MarkdownInstance<Recipe>>('../recipes/*.md', { eager: true });
 const recipes = Object.entries(files).map(([path, module]) => ({
   slug: path.split('/').pop()!.replace(/\.md$/, ''), ...module
 })).sort((a, b) => a.frontmatter.order - b.frontmatter.order);
 const current = Astro.props.slug ? recipes.find(r => r.slug === Astro.props.slug)! : recipes[0];
 const { frontmatter: recipe, Content } = current;
+const initialQuantity = recipe.scale?.default ?? recipe.scale?.base;
+const initialFactor = recipe.scale && initialQuantity ? initialQuantity / recipe.scale.base : 1;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -31,14 +33,13 @@ const { frontmatter: recipe, Content } = current;
     </nav>
     <main>
       <h1>{recipe.title}</h1>
-      <p class="summary">{recipe.summary}</p>
       <dl class="facts">
         {recipe.scale ? (
           <div>
             <dt><label for="quantity">{recipe.scale.label}</label></dt>
             <dd class="scale">
               <input id="quantity" type="number" min={recipe.scale.step} step={recipe.scale.step}
-                value={recipe.scale.base} required readonly />
+                value={initialQuantity} data-base={recipe.scale.base} required readonly />
               {recipe.scale.note && <span>{recipe.scale.note}</span>}
             </dd>
           </div>
@@ -49,7 +50,7 @@ const { frontmatter: recipe, Content } = current;
       <div class="recipe-body">
         <section><h2>Ingredients</h2>
           <ul>{recipe.ingredients.map(ingredient => (
-            <li><b data-ingredient={JSON.stringify(ingredient)}>{ingredientAmount(ingredient)}</b><span>{ingredient.length === 3 ? ingredient[2] : ingredient[1]}</span></li>
+            <li><b data-ingredient={JSON.stringify(ingredient)}>{ingredientAmount(ingredient, initialFactor)}</b><span>{ingredient.length === 3 ? ingredient[2] : ingredient[1]}</span></li>
           ))}</ul>
         </section>
         <section class="method"><h2>Method</h2><Content /></section>
@@ -61,12 +62,12 @@ const { frontmatter: recipe, Content } = current;
 
     const input = document.querySelector<HTMLInputElement>('#quantity');
     if (input) {
-      const base = Number(input.defaultValue);
+      const base = Number(input.dataset.base);
       const ingredients = Array.from(document.querySelectorAll<HTMLElement>('[data-ingredient]'), element => ({
         element,
         ingredient: JSON.parse(element.dataset.ingredient!) as Ingredient,
       }));
-      let lastValid = base;
+      let lastValid = Number(input.defaultValue);
       function update(control: HTMLInputElement) {
         if (!control.validity.valid) return;
         lastValid = control.valueAsNumber;
