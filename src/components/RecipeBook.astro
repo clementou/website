@@ -1,0 +1,44 @@
+---
+import '@fontsource-variable/cormorant/wght.css';
+import '@fontsource/spectral/latin-400.css';
+import '../styles/recipes.css';
+import type { MarkdownInstance } from 'astro';
+
+type Recipe = { title: string; order: number; summary: string; yield: string; prep: string; cook: string; ingredients: [string, string][] };
+const files = import.meta.glob<MarkdownInstance<Recipe>>('../recipes/*.md', { eager: true });
+const recipes = Object.entries(files).map(([path, module]) => ({
+  slug: path.split('/').pop()!.replace(/\.md$/, ''), ...module
+})).sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+const current = Astro.props.slug ? recipes.find(r => r.slug === Astro.props.slug)! : recipes[0];
+const { frontmatter: recipe, Content } = current;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={recipe.summary} />
+  <link rel="canonical" href={new URL('/recipes/' + current.slug + '/', Astro.site)} />
+  <title>{recipe.title} · Clement’s recipes</title>
+</head>
+<body>
+  <header><div class="mast"><a class="brand" href="/recipes/">Clement’s recipes</a><a class="home" href="/">Clement Ou ↗</a></div></header>
+  <div class="book">
+    <nav aria-label="Recipe index">
+      <h2>Recipe index</h2>
+      {recipes.map(r => <a href={'/recipes/' + r.slug + '/'} aria-current={current === r ? 'page' : undefined}>{r.frontmatter.title}</a>)}
+    </nav>
+    <main>
+      <h1>{recipe.title}</h1>
+      <p class="summary">{recipe.summary}</p>
+      <dl class="facts">{[['Yield', recipe.yield], ['Prep', recipe.prep], ['Cook', recipe.cook]].map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+      <div class="recipe-body">
+        <section><h2>Ingredients</h2>
+          <ul>{recipe.ingredients.map(([amount, item]) => <li><b>{amount}</b><span>{item}</span></li>)}</ul>
+        </section>
+        <section class="method"><h2>Method</h2><Content /></section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

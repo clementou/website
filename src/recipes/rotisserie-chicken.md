@@ -1,0 +1,23 @@
+---
+title: Rotisserie chicken
+order: 2
+summary: An overnight salt rub and a slow turn on the spit give this paprika, garlic, and thyme chicken crisp skin.
+yield: One 5.64 lb bird
+prep: 12–24 hr dry brine
+cook: 1¾–2¼ hr roasting
+ingredients:
+  - [5.64 lb, whole chicken (unbrined)]
+  - [17 g, salt]
+  - [1½ tbsp, olive oil]
+  - [1½ tsp, paprika]
+  - [1½ tsp, garlic powder]
+  - [¾ tsp, black pepper]
+  - [¾ tsp, dried thyme]
+  - [¾ tsp, onion powder (optional)]
+---
+
+1. **Salt the chicken.** Check both cavity openings and remove the neck, giblets, and any packaging. Pat the skin dry. Distribute the salt over the bird, working a little under the breast skin. Refrigerate uncovered on a rimmed tray for 12–24 hours.
+2. **Season and truss.** Pat away any moisture. Rub the bird with the olive oil, paprika, garlic powder, pepper, thyme, and optional onion powder. Leave the cavity empty. Tie the legs together and secure the wings snugly against the body with kitchen twine.
+3. **Center on the spit.** Check the oven’s rotisserie weight limit and follow its instructions for spit and element position. Push the forks firmly into the bird, tighten them, and check that it rotates evenly with clearance on all sides. Put a drip tray underneath.
+4. **Roast at 375°F.** Use the rotisserie setting if your oven allows this temperature. Budget 1 hour 45 minutes to 2 hours 15 minutes. Start checking at 90 minutes. If the skin darkens too early, lower the heat to 350°F.
+5. **Check and rest.** Stop the motor. Check the thickest breast and innermost thigh and wing, keeping the thermometer clear of bone and the spit. Pull when all reach at least 165°F. Thigh meat is more tender around 175–180°F if it gets there by the time the breast is done. Rest uncovered for 15 minutes before carving.

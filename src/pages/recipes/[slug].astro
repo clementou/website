@@ -1,0 +1,10 @@
+---
+import RecipeBook from '../../components/RecipeBook.astro';
+
+export function getStaticPaths() {
+  return Object.keys(import.meta.glob('../../recipes/*.md')).map(path => ({
+    params: { slug: path.split('/').pop()!.replace(/\.md$/, '') }
+  }));
+}
+---
+<RecipeBook slug={Astro.params.slug} />
