@@ -1,4 +1,35 @@
 ---
-import RecipeBook from '../../components/RecipeBook.astro';
+import '@fontsource-variable/cormorant/wght.css';
+import '@fontsource/spectral/latin-400.css';
+import '../../styles/recipes.css';
+import { recipes } from '../../lib/recipes';
 ---
-<RecipeBook />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Browse Clement Ou’s recipes, with ingredients, cooking times and step-by-step instructions for each dish." />
+  <link rel="canonical" href={new URL('/recipes/', Astro.site)} />
+  <title>Clement’s recipes</title>
+</head>
+<body>
+  <header><div class="mast"><h1 class="brand">Clement’s recipes</h1><a class="home" href="/">Clement Ou ↗</a></div></header>
+  <main>
+    {recipes.map(recipe => (
+      <section>
+        <h2><a href={'/recipes/' + recipe.slug + '/'}>{recipe.frontmatter.title}</a></h2>
+        <p>{recipe.frontmatter.summary}</p>
+      </section>
+    ))}
+  </main>
+</body>
+</html>
+<style>
+  h1, p { margin: 0; }
+  main { width: min(1360px, 90%); margin: auto; padding-bottom: 4rem; }
+  section { padding: 2rem 0; border-bottom: 1px solid var(--line); }
+  h2 { margin-bottom: .5rem; }
+  a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
+  p { max-width: 65ch; }
+</style>

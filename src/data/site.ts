@@ -3,7 +3,6 @@ export const site = {
 	title: "Clement Ou — Agent Engineer",
 	description:
 		"Agent Engineer at Sierra. AI Agents for F50 financial services and insurance. San Francisco.",
-	url: "https://www.clementou.com",
 	email: "clement.h.ou@gmail.com",
 	pronunciation: "/ˈklɛmənt ˈoʊ/",
 	chineseName: "欧华 (Ōu Huá)",

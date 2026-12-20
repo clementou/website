@@ -2,15 +2,10 @@
 import '@fontsource-variable/cormorant/wght.css';
 import '@fontsource/spectral/latin-400.css';
 import '../styles/recipes.css';
-import type { MarkdownInstance } from 'astro';
-import { ingredientAmount, type Ingredient } from '../lib/quantities';
+import { ingredientAmount } from '../lib/quantities';
+import { recipes } from '../lib/recipes';
 
-type Recipe = { title: string; order: number; summary: string; yield?: string; prep: string; cook: string; ingredients: Ingredient[]; scale?: { label: string; base: number; default?: number; step: number; note?: string } };
-const files = import.meta.glob<MarkdownInstance<Recipe>>('../recipes/*.md', { eager: true });
-const recipes = Object.entries(files).map(([path, module]) => ({
-  slug: path.split('/').pop()!.replace(/\.md$/, ''), ...module
-})).sort((a, b) => a.frontmatter.order - b.frontmatter.order);
-const current = Astro.props.slug ? recipes.find(r => r.slug === Astro.props.slug)! : recipes[0];
+const current = recipes.find(r => r.slug === Astro.props.slug)!;
 const { frontmatter: recipe, Content } = current;
 const initialQuantity = recipe.scale?.default ?? recipe.scale?.base;
 const initialFactor = recipe.scale && initialQuantity ? initialQuantity / recipe.scale.base : 1;

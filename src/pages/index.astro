@@ -18,20 +18,20 @@ import { site } from "../data/site";
 		<meta name="generator" content={Astro.generator} />
 		<title>{site.title}</title>
 		<meta name="description" content={site.description} />
-		<link rel="canonical" href={`${site.url}/`} />
+		<link rel="canonical" href={Astro.site} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="theme-color" content="#081625" />
 
 		<!-- Open Graph / Twitter -->
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content={`${site.url}/`} />
+		<meta property="og:url" content={Astro.site} />
 		<meta property="og:title" content={site.title} />
 		<meta property="og:description" content={site.description} />
-		<meta property="og:image" content={`${site.url}/og.png`} />
+		<meta property="og:image" content={new URL("/og.png", Astro.site)} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={site.title} />
 		<meta name="twitter:description" content={site.description} />
-		<meta name="twitter:image" content={`${site.url}/og.png`} />
+		<meta name="twitter:image" content={new URL("/og.png", Astro.site)} />
 
 		<!-- Umami Analytics -->
 		<script
