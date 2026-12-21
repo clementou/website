@@ -1,4 +1,3 @@
-import { relative } from "node:path";
 import { cp, mkdir, rm } from "node:fs/promises";
 
 export const origin = "https://clementou.com";
@@ -14,8 +13,8 @@ export async function page(path: string, html: string) {
 	await Bun.write("dist" + path + "index.html", html);
 }
 
-// Fingerprint browser assets so immutable caches never mix releases.
-export async function asset(
+// Inline small styles and scripts to avoid blocking the page on extra requests.
+export async function bundle(
 	entry: string,
 	define: Record<string, string> = {}
 ) {
@@ -26,10 +25,8 @@ export async function asset(
 		define,
 		loader: { ".glsl": "text" },
 		external: ["/fonts/*"],
-		naming: "assets/[name]-[hash].[ext]",
-		outdir: "dist",
 	});
 	if (!result.success || result.outputs.length !== 1)
 		throw new Error(result.logs.join("\n"));
-	return "/" + relative("dist", result.outputs[0].path);
+	return result.outputs[0];
 }

@@ -1,6 +1,6 @@
 import { readdir } from "node:fs/promises";
 import { ingredientAmount, type Ingredient } from "./quantities";
-import { asset, escape as e, origin, page } from "./build";
+import { bundle, escape as e, origin, page } from "./build";
 
 type Recipe = {
 	title: string;
@@ -45,8 +45,8 @@ export async function buildRecipes() {
 	const recipes = (await Promise.all(files.map(readRecipe))).sort(
 		(a, b) => a.order - b.order
 	);
-	const script = await asset("scripts/scale.ts");
-	const styles = await asset("styles/cookbook.css");
+	const script = await (await bundle("scripts/scale.ts")).text();
+	const styles = await (await bundle("styles/cookbook.css")).text();
 	const indexStyles = await Bun.file("src/styles/recipe-index.css").text();
 
 	function layout(path: string, title: string, summary: string, body: string) {
@@ -59,11 +59,11 @@ export async function buildRecipes() {
   <meta name="description" content="${e(summary)}">
   <link rel="canonical" href="${origin + path}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="${styles}">
+  <style>${styles}</style>
   ${
 		index
 			? `<style>${indexStyles}</style>`
-			: `<script type="module" src="${script}"></script>`
+			: `<script type="module">${script}</script>`
 	}
   <title>${e(title)}</title>
 </head>

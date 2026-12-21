@@ -1,5 +1,5 @@
 import { experience, links, site } from "../data/site";
-import { asset, escape as e, origin, page } from "./build";
+import { bundle, escape as e, origin, page } from "./build";
 
 function experienceRow(xp: (typeof experience)[number]) {
 	const org = xp.href
@@ -32,10 +32,12 @@ function experienceRow(xp: (typeof experience)[number]) {
 }
 
 export async function buildHome() {
-	const styles = await asset("styles/home.css");
-	const worker = await asset("scripts/sea.worker.ts");
-	const script = await asset("scripts/start-sea.ts", {
-		SEA_WORKER_URL: JSON.stringify(worker),
+	const styles = await (await bundle("styles/home.css")).text();
+	const worker = await bundle("scripts/sea.worker.ts");
+	const workerPath = "/assets/sea.worker-" + worker.hash + ".js";
+	await Bun.write("dist" + workerPath, worker);
+	const script = await bundle("scripts/start-sea.ts", {
+		SEA_WORKER_URL: JSON.stringify(workerPath),
 	});
 	const sea = await Bun.file("src/components/sea.html").text();
 	const contacts = links
@@ -54,7 +56,7 @@ export async function buildHome() {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" href="/fonts/cormorant-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${styles}">
+  <style>${styles}</style>
   <title>${e(site.title)}</title>
   <meta name="description" content="${e(site.description)}">
   <link rel="canonical" href="${origin}/">
@@ -69,7 +71,7 @@ export async function buildHome() {
   <meta name="twitter:title" content="${e(site.title)}">
   <meta name="twitter:description" content="${e(site.description)}">
   <meta name="twitter:image" content="${origin}/og.png">
-  <script type="module" src="${script}"></script>
+  <script type="module">${await script.text()}</script>
   <script defer fetchpriority="low" src="https://cloud.umami.is/script.js" data-website-id="67537075-58dc-4bbd-9432-5583e2152b0e"></script>
 </head>
 <body>
