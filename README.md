@@ -1,13 +1,12 @@
 # Clement Ou
 
-Personal website built with Astro. Run locally with:
+Run with Bun 1.3.11. No package installation is required.
 
 ```sh
-bun install
 bun run dev
 ```
 
-`bun run build` runs Astro's type checks and creates the static site in `dist/`.
+`bun run build` renders Markdown recipes and builds the static site in `dist/`.
 `bun run preview` serves the production build.
 
 ## Design
@@ -22,8 +21,9 @@ moving crests. Cormorant and Spectral provide the typography.
 - `src/shaders/sea.frag.glsl`: the complete procedural painting. Clouds, wave
   shapes, pigment, and foam are calculated afresh each frame; there are no image
   textures or generated artwork.
-- `src/scripts/sea.ts`: native WebGL renderer and animation lifecycle.
-- `src/components/Sea.astro`: an inline SVG drawing for browsers without WebGL
+- `src/scripts/start-sea.ts`: visibility, motion preferences, and pointer input.
+- `src/scripts/sea.worker.ts`: WebGL rendering off the main thread.
+- `src/components/sea.html`: an inline SVG drawing for browsers without WebGL
   or JavaScript.
 
 The painting targets 30 fps, caps its rendering resolution at 1.1 million pixels,
@@ -31,8 +31,21 @@ and reduces resolution on slower devices. It stops when offscreen or in a hidden
 browser tab. Reduced-motion preferences display a still frame. Pointer and
 scroll movement subtly shift the composition. No graphics dependencies are needed.
 
+## Recipes
+
+Add a Markdown file in `src/recipes/` using an existing dish as a template.
+The filename sets the URL and `order` controls the index. Bun parses YAML
+front matter and renders Markdown. The build regenerates the sitemap.
+
 ## Hosting
 
 Netlify serves the static build. `netlify.toml` proxies `/fish` and `/restaurants`
 to their independently deployed sites; those routes need Netlify to work locally.
 The homepage keeps its existing Umami events and social metadata.
+
+## Astro fallback
+
+The original Astro templates, config and `bun.lockb` remain available.
+To reproduce that build in a separate checkout, copy `package.astro.json` to
+`package.json`, run `bun install --frozen-lockfile`, then `bun run astro build`.
+The default Bun build uses none of those packages.

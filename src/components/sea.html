@@ -1,0 +1,34 @@
+<div class="hero-art" aria-hidden="true">
+	<svg class="sea-fallback" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+		<defs>
+			<linearGradient id="sea-sky" x2="0" y2="1">
+				<stop stop-color="#081625" />
+				<stop offset="1" stop-color="#284b70" />
+			</linearGradient>
+			<radialGradient id="sea-light">
+				<stop stop-color="#637c91" stop-opacity=".6" />
+				<stop offset="1" stop-color="#213d60" stop-opacity="0" />
+			</radialGradient>
+			<linearGradient id="sea-water" x2="0" y2="1">
+				<stop stop-color="#264d75" />
+				<stop offset="1" stop-color="#081420" />
+			</linearGradient>
+			<filter id="sea-pigment" x="-10%" y="-20%" width="120%" height="140%">
+				<feTurbulence baseFrequency=".012 .035" numOctaves="3" seed="17" result="pigment" />
+				<feDisplacementMap in="SourceGraphic" in2="pigment" scale="48" xChannelSelector="R" yChannelSelector="G" />
+			</filter>
+		</defs>
+		<path fill="url(#sea-sky)" d="M0 0H1440V1000H0Z" />
+		<ellipse fill="url(#sea-light)" cx="1080" cy="460" rx="650" ry="430" />
+		<g filter="url(#sea-pigment)">
+			<path fill="#10233e" opacity=".55" d="M-80 210Q220 80 470 240T1040 330Q730 390 530 350T-80 470Z" />
+			<path fill="url(#sea-water)" d="M-80 590Q180 530 420 580T900 560T1520 580V1100H-80Z" />
+			<path fill="#163f67" d="M-80 735Q180 610 390 705T720 700Q900 590 1130 715T1520 650V1100H-80Z" />
+			<path fill="#47708c" opacity=".45" d="M-80 737Q180 640 390 718T720 710Q900 615 1130 726T1520 680Q1260 770 1110 745T700 731Q500 800 360 746T-80 760Z" />
+			<path fill="#0c2848" d="M-80 880Q220 720 500 850Q690 830 820 730Q910 675 1060 790Q1240 850 1520 780V1100H-80Z" />
+			<path fill="#548097" opacity=".55" d="M420 860Q640 840 820 739Q910 681 1060 799L1045 813Q920 719 829 758Q670 873 420 860Z" />
+			<path fill="#183f4c" opacity=".5" d="M861 767Q943 721 1045 817L998 855Q937 794 861 767Z" />
+		</g>
+	</svg>
+	<canvas id="sea"></canvas>
+</div>

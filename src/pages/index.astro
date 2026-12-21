@@ -1,4 +1,5 @@
 ---
+import displayFont from "@fontsource-variable/cormorant/files/cormorant-latin-wght-normal.woff2?url";
 import "@fontsource-variable/cormorant";
 import "@fontsource/spectral/400.css";
 import "@fontsource/spectral/400-italic.css";
@@ -16,6 +17,7 @@ import { site } from "../data/site";
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
 		<title>{site.title}</title>
 		<meta name="description" content={site.description} />
 		<link rel="canonical" href={Astro.site} />
@@ -37,6 +39,7 @@ import { site } from "../data/site";
 		<script
 			is:inline
 			defer
+			fetchpriority="low"
 			src="https://cloud.umami.is/script.js"
 			data-website-id="67537075-58dc-4bbd-9432-5583e2152b0e"></script>
 	</head>

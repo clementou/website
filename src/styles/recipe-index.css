@@ -1,0 +1,6 @@
+h1, p { margin: 0; }
+main { width: min(1360px, 90%); margin: auto; padding-bottom: 4rem; }
+section { padding: 2rem 0; border-bottom: 1px solid var(--line); }
+main section h2 { margin-bottom: .5rem; }
+a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
+p { max-width: 65ch; }
